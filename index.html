@@ -1,1 +1,704 @@
-<h1>hello</h1>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEO365 — Generative Engine Optimization</title>
+  <meta name="description" content="GEO365: The next era of search visibility. Understanding Generative Engine Optimization (GEO) for AI-powered discovery." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#05050A',
+            cyanNeon: '#00F0FF',
+            indigoNeon: '#6366F1',
+            violetNeon: '#A855F7',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #05050A;
+      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    /* Typography Rules — Natural Proportions, Zero Distortion */
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 4.75rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    .section-title {
+      font-size: clamp(1.95rem, 4vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .mono-label {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      letter-spacing: 0.08em;
+      line-height: 1.4;
+    }
+
+    /* Vibrant Neon Mesh Background */
+    .mesh-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(0, 240, 255, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(168, 85, 247, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 50% 60%, rgba(99, 102, 241, 0.13) 0%, transparent 48%),
+        radial-gradient(circle at 20% 85%, rgba(0, 240, 255, 0.08) 0%, transparent 40%);
+      filter: blur(48px);
+    }
+
+    /* Subtle Tech Grid */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 30%, transparent 100%);
+    }
+
+    /* Neural Constellation Canvas */
+    #neural-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Glassmorphism Cards */
+    .glass {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.58) 0%, rgba(5, 5, 10, 0.78) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow:
+        0 20px 50px -20px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-hover {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .glass-hover:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 240, 255, 0.42);
+      box-shadow:
+        0 24px 60px -16px rgba(0, 240, 255, 0.16),
+        0 0 0 1px rgba(0, 240, 255, 0.14),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+    }
+
+    /* Gradient Text */
+    .text-gradient {
+      background: linear-gradient(125deg, #FFFFFF 0%, #00F0FF 38%, #6366F1 70%, #A855F7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 200% 200%;
+      animation: gradientFlow 7s ease infinite;
+    }
+
+    @keyframes gradientFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* 3D-like Orbital AI Core Animations */
+    .orbit-system {
+      perspective: 900px;
+    }
+
+    .orbit-ring-1 {
+      animation: spinZ 22s linear infinite;
+    }
+
+    .orbit-ring-2 {
+      animation: spinTiltA 16s linear infinite;
+    }
+
+    .orbit-ring-3 {
+      animation: spinTiltB 20s linear infinite;
+    }
+
+    @keyframes spinZ {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinTiltA {
+      from { transform: rotateX(68deg) rotateY(16deg) rotateZ(0deg); }
+      to { transform: rotateX(68deg) rotateY(16deg) rotateZ(360deg); }
+    }
+
+    @keyframes spinTiltB {
+      from { transform: rotateX(68deg) rotateY(-24deg) rotateZ(360deg); }
+      to { transform: rotateX(68deg) rotateY(-24deg) rotateZ(0deg); }
+    }
+
+    @keyframes corePulse {
+      0%, 100% {
+        box-shadow:
+          0 0 36px rgba(0, 240, 255, 0.45),
+          0 0 80px rgba(99, 102, 241, 0.35),
+          inset 0 0 24px rgba(255, 255, 255, 0.25);
+      }
+      50% {
+        box-shadow:
+          0 0 58px rgba(0, 240, 255, 0.72),
+          0 0 110px rgba(168, 85, 247, 0.48),
+          inset 0 0 34px rgba(255, 255, 255, 0.4);
+      }
+    }
+
+    .core-sphere {
+      animation: corePulse 4.5s ease-in-out infinite;
+    }
+
+    /* Continuous Neon Marquee Ticker */
+    .marquee-wrapper {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeMove 30s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="selection:bg-cyan-400/30 selection:text-white">
+
+  <!-- Background Layers -->
+  <div class="mesh-bg"></div>
+  <div class="grid-overlay"></div>
+  <canvas id="neural-canvas"></canvas>
+
+  <!-- Foreground Wrapper -->
+  <div class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- Sticky Glassmorphic Navbar -->
+    <header class="sticky top-0 z-50 px-4 sm:px-6 pt-4">
+      <nav class="max-w-6xl mx-auto glass rounded-full px-5 sm:px-6 py-3 flex items-center justify-between gap-4">
+        <!-- Geometric Icon + Crisp Logo -->
+        <a href="#" class="flex items-center gap-3 group shrink-0">
+          <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="url(#logoGrad)" fill-opacity="0.16" stroke="url(#logoGrad)" stroke-width="1.5"/>
+            <circle cx="18" cy="18" r="7" stroke="#00F0FF" stroke-width="1.75"/>
+            <ellipse cx="18" cy="18" rx="11.5" ry="4.5" transform="rotate(-28 18 18)" stroke="#A855F7" stroke-width="1.4" stroke-opacity="0.9"/>
+            <circle cx="18" cy="18" r="2.25" fill="#FFFFFF"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00F0FF"/>
+                <stop offset="0.5" stop-color="#6366F1"/>
+                <stop offset="1" stop-color="#A855F7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="font-sans font-extrabold text-lg sm:text-xl tracking-tight text-white group-hover:text-cyanNeon transition-colors">
+            GEO<span class="text-cyanNeon">365</span>
+          </span>
+        </a>
+
+        <!-- Coming Soon Pill Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 mono-label text-[11px] font-medium text-cyan-200 uppercase shrink-0">
+          <span class="w-2 h-2 rounded-full bg-cyanNeon shadow-[0_0_8px_#00F0FF] animate-pulse"></span>
+          <span>Coming Soon</span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="relative pt-16 sm:pt-24 pb-20 sm:pb-28 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto text-center">
+
+          <!-- Glowing Pill Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-8 rounded-full bg-cyan-400/10 border border-cyan-400/30 shadow-[0_0_24px_rgba(0,240,255,0.16)] mono-label text-[11px] sm:text-xs font-medium text-cyan-200 uppercase">
+            <span>Generative Engine Optimization</span>
+          </div>
+
+          <!-- Crisp Bold Headline -->
+          <h1 class="hero-title text-white max-w-4xl mx-auto">
+            The Next Era of<br />
+            <span class="text-gradient">Search Visibility</span>
+          </h1>
+
+          <!-- Concise Tagline -->
+          <p class="mt-6 text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed">
+            What is <span class="text-white font-semibold">GEO</span>? It is the discipline of structuring knowledge so AI models understand, trust, and cite your brand directly inside generated answers.
+          </p>
+
+          <!-- Glowing Animated 3D-Like Orbital AI Core Centerpiece -->
+          <div class="orbit-system relative mt-14 sm:mt-20 mx-auto w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] flex items-center justify-center select-none" aria-hidden="true">
+            <!-- Soft Radial Aura -->
+            <div class="absolute inset-6 rounded-full bg-gradient-to-tr from-cyan-400/20 via-indigo-500/20 to-purple-500/25 blur-3xl"></div>
+
+            <!-- Flat Outer Dashed Ring -->
+            <div class="orbit-ring-1 absolute w-[94%] h-[94%] rounded-full border border-dashed border-cyan-400/30">
+              <span class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-cyanNeon shadow-[0_0_16px_#00F0FF]"></span>
+              <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-violetNeon shadow-[0_0_14px_#A855F7]"></span>
+            </div>
+
+            <!-- Tilted 3D Orbital Ring A -->
+            <div class="orbit-ring-2 absolute w-[88%] h-[88%] rounded-full border-[1.5px] border-indigo-400/60 shadow-[0_0_24px_rgba(99,102,241,0.3)]">
+              <span class="absolute top-1/2 -right-2 -translate-y-1/2 w-4 h-4 rounded-full bg-white shadow-[0_0_18px_#00F0FF]"></span>
+            </div>
+
+            <!-- Tilted 3D Orbital Ring B -->
+            <div class="orbit-ring-3 absolute w-[76%] h-[76%] rounded-full border-[1.5px] border-purple-400/55 shadow-[0_0_24px_rgba(168,85,247,0.3)]">
+              <span class="absolute top-1/2 -left-1.5 -translate-y-1/2 w-3 h-3 rounded-full bg-cyanNeon shadow-[0_0_16px_#00F0FF]"></span>
+            </div>
+
+            <!-- Inner Luminous Core Sphere -->
+            <div class="core-sphere relative w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-purple-600 border border-white/40 flex flex-col items-center justify-center">
+              <svg class="w-8 h-8 sm:w-10 sm:h-10 text-white/95 mb-1 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/>
+              </svg>
+              <span class="mono-label text-[10px] sm:text-[11px] font-medium text-white uppercase">GEO CORE</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Continuous Horizontal Neon Marquee Ticker -->
+      <section class="relative border-y border-white/10 bg-white/[0.02] backdrop-blur-md py-4">
+        <div class="marquee-wrapper">
+          <div class="marquee-track flex items-center gap-10 mono-label text-xs sm:text-sm font-medium uppercase text-slate-200">
+            <!-- Sequence 1 -->
+            <div class="flex items-center gap-10 shrink-0">
+              <span class="text-cyan-200">LLM Citations</span>
+              <span class="text-violetNeon">•</span>
+              <span>AI Overviews</span>
+              <span class="text-cyanNeon">•</span>
+              <span class="text-indigo-200">Semantic Authority</span>
+              <span class="text-violetNeon">•</span>
+              <span>Zero-Click Visibility</span>
+              <span class="text-cyanNeon">•</span>
+              <span class="text-purple-200">Prompt Share</span>
+              <span class="text-indigoNeon">•</span>
+              <span>Entity Graphs</span>
+              <span class="text-cyanNeon">•</span>
+            </div>
+            <!-- Sequence 2 (seamless loop) -->
+            <div class="flex items-center gap-10 shrink-0">
+              <span class="text-cyan-200">LLM Citations</span>
+              <span class="text-violetNeon">•</span>
+              <span>AI Overviews</span>
+              <span class="text-cyanNeon">•</span>
+              <span class="text-indigo-200">Semantic Authority</span>
+              <span class="text-violetNeon">•</span>
+              <span>Zero-Click Visibility</span>
+              <span class="text-cyanNeon">•</span>
+              <span class="text-purple-200">Prompt Share</span>
+              <span class="text-indigoNeon">•</span>
+              <span>Entity Graphs</span>
+              <span class="text-cyanNeon">•</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Core Pillars of GEO -->
+      <section id="pillars" class="py-20 sm:py-28 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center max-w-2xl mx-auto reveal">
+            <span class="mono-label text-xs font-medium text-cyanNeon uppercase">Core Architecture</span>
+            <h2 class="section-title mt-3 text-white">
+              What is <span class="text-gradient">GEO</span>?
+            </h2>
+            <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
+              Modern discovery happens inside synthesized answers. GEO aligns your brand with how large language models retrieve, evaluate, and reference knowledge.
+            </p>
+          </div>
+
+          <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            <!-- Card 1: Entity Authority -->
+            <article class="glass glass-hover rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-cyan-400/15 border border-cyan-400/30 flex items-center justify-center mb-6 shadow-[0_0_24px_rgba(0,240,255,0.18)]">
+                  <svg class="w-6 h-6 text-cyanNeon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>
+                  </svg>
+                </div>
+                <span class="mono-label text-[11px] font-medium text-cyan-300 uppercase">Pillar 01</span>
+                <h3 class="mt-2 text-2xl font-bold text-white">Entity Authority</h3>
+                <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                  Establishing clear, consistent identity signals across knowledge graphs so AI systems recognize your brand as a trusted primary source.
+                </p>
+              </div>
+              <div class="mt-8 pt-4 border-t border-white/10 flex items-center justify-between mono-label text-[11px] text-slate-400">
+                <span>Focus</span>
+                <span class="text-cyan-300">Knowledge Graphs</span>
+              </div>
+            </article>
+
+            <!-- Card 2: Citation Engineering -->
+            <article class="glass glass-hover rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal" style="transition-delay: 100ms;">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center mb-6 shadow-[0_0_24px_rgba(99,102,241,0.2)]">
+                  <svg class="w-6 h-6 text-indigo-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                  </svg>
+                </div>
+                <span class="mono-label text-[11px] font-medium text-indigo-300 uppercase">Pillar 02</span>
+                <h3 class="mt-2 text-2xl font-bold text-white">Citation Engineering</h3>
+                <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                  Publishing concise, verifiable claims and structured evidence designed to be quoted, attributed, and linked inside AI-generated responses.
+                </p>
+              </div>
+              <div class="mt-8 pt-4 border-t border-white/10 flex items-center justify-between mono-label text-[11px] text-slate-400">
+                <span>Focus</span>
+                <span class="text-indigo-300">Source Attribution</span>
+              </div>
+            </article>
+
+            <!-- Card 3: Semantic Retrieval -->
+            <article class="glass glass-hover rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal" style="transition-delay: 200ms;">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center mb-6 shadow-[0_0_24px_rgba(168,85,247,0.22)]">
+                  <svg class="w-6 h-6 text-purple-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/>
+                  </svg>
+                </div>
+                <span class="mono-label text-[11px] font-medium text-purple-300 uppercase">Pillar 03</span>
+                <h3 class="mt-2 text-2xl font-bold text-white">Semantic Retrieval</h3>
+                <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                  Aligning content with vector meaning and conversational intent so retrieval-augmented pipelines surface your insights for complex prompts.
+                </p>
+              </div>
+              <div class="mt-8 pt-4 border-t border-white/10 flex items-center justify-between mono-label text-[11px] text-slate-400">
+                <span>Focus</span>
+                <span class="text-purple-300">Context Matching</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clean, Sleek SEO vs. GEO Comparison Matrix -->
+      <section id="comparison" class="py-16 sm:py-24 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto reveal">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="mono-label text-xs font-medium text-violetNeon uppercase">Paradigm Comparison</span>
+            <h2 class="section-title mt-3 text-white">
+              SEO <span class="text-slate-500 font-normal mx-1">vs.</span> <span class="text-gradient">GEO</span>
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            <!-- Traditional SEO Card -->
+            <div class="glass rounded-3xl p-7 sm:p-9 border border-white/10 flex flex-col">
+              <div class="flex items-center justify-between pb-6 mb-6 border-b border-white/10">
+                <div>
+                  <span class="mono-label text-[11px] font-medium text-slate-400 uppercase">Classic Search</span>
+                  <h3 class="mt-1 text-2xl font-bold text-slate-200">SEO</h3>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 mono-label text-[11px] text-slate-400">
+                  Index-First
+                </span>
+              </div>
+
+              <ul class="space-y-5 text-sm sm:text-base text-slate-300">
+                <li class="flex items-start gap-3">
+                  <span class="mt-2 w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+                  <div>
+                    <p class="font-semibold text-slate-200">Primary Output</p>
+                    <p class="text-slate-400">Ranked lists of blue links</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-2 w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+                  <div>
+                    <p class="font-semibold text-slate-200">Core Signal</p>
+                    <p class="text-slate-400">Keywords and backlink volume</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-2 w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+                  <div>
+                    <p class="font-semibold text-slate-200">User Journey</p>
+                    <p class="text-slate-400">Click through multiple pages</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-2 w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+                  <div>
+                    <p class="font-semibold text-slate-200">Success Metric</p>
+                    <p class="text-slate-400">SERP position &amp; click-through rate</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Generative GEO Card -->
+            <div class="glass rounded-3xl p-7 sm:p-9 border border-cyan-400/30 bg-gradient-to-br from-cyan-500/[0.08] via-indigo-500/[0.05] to-purple-500/[0.08] shadow-[0_0_50px_-15px_rgba(0,240,255,0.2)] flex flex-col">
+              <div class="flex items-center justify-between pb-6 mb-6 border-b border-white/10">
+                <div>
+                  <span class="mono-label text-[11px] font-medium text-cyan-300 uppercase">AI Discovery</span>
+                  <h3 class="mt-1 text-2xl font-bold text-white">GEO</h3>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/40 mono-label text-[11px] text-cyan-200">
+                  Answer-First
+                </span>
+              </div>
+
+              <ul class="space-y-5 text-sm sm:text-base text-slate-200">
+                <li class="flex items-start gap-3">
+                  <span class="mt-2 w-2 h-2 rounded-full bg-cyanNeon shadow-[0_0_10px_#00F0FF] shrink-0"></span>
+                  <div>
+                    <p class="font-semibold text-white">Primary Output</p>
+                    <p class="text-slate-300">Single synthesized AI answer</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-2 w-2 h-2 rounded-full bg-indigoNeon shadow-[0_0_10px_#6366F1] shrink-0"></span>
+                  <div>
+                    <p class="font-semibold text-white">Core Signal</p>
+                    <p class="text-slate-300">Entity authority &amp; semantic clarity</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-2 w-2 h-2 rounded-full bg-violetNeon shadow-[0_0_10px_#A855F7] shrink-0"></span>
+                  <div>
+                    <p class="font-semibold text-white">User Journey</p>
+                    <p class="text-slate-300">Direct recommendation in chat</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-2 w-2 h-2 rounded-full bg-cyanNeon shadow-[0_0_10px_#00F0FF] shrink-0"></span>
+                  <div>
+                    <p class="font-semibold text-white">Success Metric</p>
+                    <p class="text-slate-300">Citation share &amp; prompt visibility</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="relative border-t border-white/10 mt-12 py-10 px-4 sm:px-6 bg-black/30 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div class="flex items-center gap-4">
+          <a href="https://geo365.pages.dev" class="mono-label text-xs text-slate-300 hover:text-cyanNeon transition-colors">
+            geo365.pages.dev
+          </a>
+        </div>
+        <p class="mono-label text-xs text-slate-400">
+          &copy; <span id="copyright-year"></span> GEO365. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Dynamically generate copyright year
+    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+    // Scroll reveal animation
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    revealEls.forEach((el) => observer.observe(el));
+
+    // Interactive Neural Constellation Background Canvas
+    const canvas = document.getElementById('neural-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let nodes = [];
+    const pointer = { x: null, y: null, radius: 140 };
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      createNodes();
+    }
+
+    function createNodes() {
+      const count = Math.min(Math.floor((width * height) / 19000), 75);
+      const palette = [
+        'rgba(0, 240, 255, ',
+        'rgba(99, 102, 241, ',
+        'rgba(168, 85, 247, ',
+      ];
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        r: Math.random() * 1.6 + 0.8,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        alpha: Math.random() * 0.45 + 0.25,
+      }));
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+
+        if (n.x < 0 || n.x > width) n.vx *= -1;
+        if (n.y < 0 || n.y > height) n.vy *= -1;
+
+        // Draw node
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = n.color + n.alpha + ')';
+        ctx.fill();
+
+        // Connect nearby nodes
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dx = n.x - m.x;
+          const dy = n.y - m.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 135) {
+            const lineAlpha = (1 - dist / 135) * 0.16;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.strokeStyle = `rgba(0, 240, 255, ${lineAlpha})`;
+            ctx.lineWidth = 0.75;
+            ctx.stroke();
+          }
+        }
+
+        // Subtle pointer link
+        if (pointer.x !== null && pointer.y !== null) {
+          const pdx = n.x - pointer.x;
+          const pdy = n.y - pointer.y;
+          const pdist = Math.hypot(pdx, pdy);
+          if (pdist < pointer.radius) {
+            const pAlpha = (1 - pdist / pointer.radius) * 0.3;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.strokeStyle = `rgba(168, 85, 247, ${pAlpha})`;
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+    });
+    window.addEventListener('mouseleave', () => {
+      pointer.x = null;
+      pointer.y = null;
+    });
+
+    window.addEventListener('load', () => {
+      resize();
+      animate();
+    });
+  </script>
+</body>
+</html>
